@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Press Release – Lomba Cerdas Cermat Vol. I 2026 | Hotel Santika Premiere
+      Malang
+    </title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ── CSS UNTUK BANNER POP-UP (MODAL) ── */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        position: relative;
+        max-width: 500px;
+        width: 90%;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        transform: scale(0.7);
+        transition: all 0.4s ease;
+      }
+
+      .modal-overlay.active .modal-content {
+        transform: scale(1);
+      }
+
+      /* Area Gambar Poster */
+      .banner-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: var(--brand); /* Warna cadangan jika gambar gagal load */
+      }
+
+      /* Tombol Close */
+      .close-modal {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 30px;
+        color: #fff;
+        cursor: pointer;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        z-index: 10;
+      }
+
+      /* Tombol CTA di dalam banner (Opsional) */
+      .modal-footer {
+        padding: 15px;
+        text-align: center;
+        background: #fff;
+      }
+      .btn-daftar {
+        background: var(--brand);
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      /* ── STYLE ORIGINAL ANDA (TIDAK BERUBAH) ── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --brand: #3d445e;
+        --brand-light: #5a6280;
+        --brand-pale: #eef0f5;
+        --dark: #1e2235;
+        --mid: #3d445e;
+        --muted: #7a82a0;
+        --border: #d0d4e4;
+        --white: #f8f9fc;
+        --accent: #c0392b;
+      }
+
+      body {
+        font-family: "Source Sans 3", sans-serif;
+        background-color: #eef0f5;
+        color: var(--dark);
+        min-height: 100vh;
+      }
+
+      .topbar {
+        background: var(--dark);
+        padding: 10px 0;
+        text-align: center;
+      }
+      .topbar span {
+        color: #a8b0cc;
+        font-size: 11px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-family: "Source Sans 3", sans-serif;
+        font-weight: 600;
+      }
+
+      header {
+        background: var(--white);
+        border-bottom: 3px solid var(--brand);
+        padding: 24px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .logo-name {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--dark);
+        letter-spacing: 1px;
+      }
+      .logo-name span {
+        color: var(--brand);
+      }
+      .logo-sub {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      .pr-badge {
+        background: var(--brand);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 5px 14px;
+        border-radius: 2px;
+      }
+
+      .hero {
+        background: linear-gradient(
+          160deg,
+          var(--dark) 0%,
+          #2a3050 60%,
+          #3d445e 100%
+        );
+        padding: 70px 40px 60px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(61, 68, 94, 0.35) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-tag {
+        display: inline-block;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: #a8b0cc;
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 5px 16px;
+        border-radius: 2px;
+        margin-bottom: 28px;
+        font-weight: 600;
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(26px, 4.5vw, 42px);
+        font-weight: 700;
+        color: #f0f2f8;
+        line-height: 1.25;
+        max-width: 780px;
+        margin: 0 auto 20px;
+      }
+      .hero h1 em {
+        color: #8e9bc0;
+        font-style: italic;
+      }
+
+      .hero-sub {
+        color: #8e9bc0;
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 580px;
+        margin: 0 auto 36px;
+        font-weight: 300;
+      }
+
+      .hero-meta {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .hero-meta-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+      .hero-meta-item .label {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #8e9bc0;
+        font-weight: 600;
+      }
+      .hero-meta-item .value {
+        font-size: 14px;
+        color: #f0f2f8;
+      }
+
+      .hero-divider {
+        width: 60px;
+        height: 2px;
+        background: var(--brand);
+        margin: 36px auto 0;
+        border-radius: 2px;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 60px 40px;
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 48px;
+        align-items: start;
+      }
+
+      @media (max-width: 720px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+        header,
+        .container {
+          padding-left: 24px;
+          padding-right: 24px;
+        }
+        .hero {
+          padding: 50px 24px 44px;
+        }
+      }
+
+      .dateline {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--brand);
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .article-body p {
+        font-size: 15.5px;
+        line-height: 1.85;
+        color: var(--mid);
+        margin-bottom: 22px;
+      }
+      .article-body p:first-of-type {
+        font-size: 17px;
+        color: var(--dark);
+        line-height: 1.8;
+      }
+
+      .pull-quote {
+        border-left: 3px solid var(--brand);
+        padding: 16px 24px;
+        margin: 32px 0;
+        background: var(--brand-pale);
+        border-radius: 0 4px 4px 0;
+      }
+      .pull-quote p {
+        font-family: "Playfair Display", serif;
+        font-size: 17px !important;
+        font-style: italic;
+        color: var(--dark) !important;
+        line-height: 1.65 !important;
+        margin: 0 0 10px !important;
+      }
+      .pull-quote cite {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--brand);
+        font-weight: 600;
+        font-style: normal;
+      }
+
+      .event-highlights {
+        background: var(--dark);
+        border-radius: 4px;
+        padding: 28px 32px;
+        margin: 32px 0;
+      }
+      .event-highlights h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        color: #a8b0cc;
+        margin-bottom: 20px;
+      }
+      .highlight-item {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 16px;
+        align-items: flex-start;
+      }
+      .highlight-icon {
+        width: 34px;
+        height: 34px;
+        background: rgba(61, 68, 94, 0.5);
+        border: 1px solid rgba(168, 176, 204, 0.3);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 15px;
+      }
+      .highlight-text strong {
+        display: block;
+        color: #f0f2f8;
+        font-size: 13px;
+        margin-bottom: 3px;
+      }
+      .highlight-text span {
+        color: #8e9bc0;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .info-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+      .info-card-header {
+        background: var(--dark);
+        padding: 14px 20px;
+      }
+      .info-card-header h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 14px;
+        color: #a8b0cc;
+      }
+      .info-card-body {
+        padding: 20px;
+      }
+      .info-row {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px dashed var(--border);
+      }
+      .info-row:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+      .info-row .key {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--brand);
+        font-weight: 600;
+      }
+      .info-row .val {
+        font-size: 14px;
+        color: var(--dark);
+        line-height: 1.5;
+      }
+
+      .contact-card {
+        background: var(--brand-pale);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 20px;
+      }
+      .contact-card h4 {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--brand);
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .contact-card p {
+        font-size: 13px;
+        color: var(--mid);
+        line-height: 1.7;
+        margin-bottom: 4px;
+      }
+      .contact-card strong {
+        color: var(--dark);
+        font-weight: 600;
+      }
+
+      .article-footer {
+        margin-top: 40px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+        text-align: center;
+      }
+      .hashtags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .hashtag {
+        background: var(--brand-pale);
+        border: 1px solid var(--border);
+        color: var(--brand);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 2px;
+      }
+      .boilerplate {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 600px;
+        margin: 0 auto;
+        font-style: italic;
+      }
+
+      footer {
+        background: var(--dark);
+        text-align: center;
+        padding: 28px 40px;
+      }
+      footer p {
+        color: #5a6280;
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+      footer p span {
+        color: #a8b0cc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="modal-overlay" id="bannerModal">
+      <div class="modal-content">
+        <span class="close-modal" id="closeBtn">&times;</span>
+        <img src="poster.png" alt="Poster Lomba" class="banner-img" />
+        <div class="modal-footer">
+          <a href="https://wa.me/6289682369567" class="btn-daftar"
+            >Daftar Sekarang</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar">
+      <span>Siaran Pers &nbsp;|&nbsp; For Immediate Release</span>
+    </div>
+
+    <header>
+      <div>
+        <div class="logo-name">Hotel Santika <span>Premiere</span></div>
+        <div class="logo-sub">Malang &nbsp;·&nbsp; Kota Apel</div>
+      </div>
+      <div class="pr-badge">Press Release</div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-tag">Hari Pendidikan Nasional 2026</div>
+      <h1>
+        Rayakan Hari Pendidikan Nasional, Hotel Santika Malang Gelar Kompetisi
+        Edukatif <em>"Cerdas Cermat 2026"</em>
+      </h1>
+      <p class="hero-sub">
+        Wadah inspiratif bagi siswa Sekolah Dasar untuk mengasah kemampuan
+        berpikir kritis, kerja sama tim, dan kepercayaan diri.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="label">Tanggal</span>
+          <span class="value">3 Mei 2026</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="label">Waktu</span>
+          <span class="value">09.00 – 15.00 WIB</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="label">Lokasi</span>
+          <span class="value">Ballroom Santika Malang</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="label">HTM</span>
+          <span class="value">Rp 50.000 / peserta</span>
+        </div>
+      </div>
+      <div class="hero-divider"></div>
+    </section>
+
+    <div class="container">
+      <div class="content-grid">
+        <article>
+          <div class="dateline">Malang, 3 Mei 2026</div>
+
+          <div class="article-body">
+            <p>
+              Dalam rangka memperingati Hari Pendidikan Nasional, Hotel Santika
+              Premiere Malang menghadirkan sebuah kegiatan edukatif yang
+              bertajuk <strong>“Cerdas Cermat 2026”</strong>. Kegiatan ini
+              dirancang sebagai wadah bagi siswa Sekolah Dasar untuk mengasah
+              kemampuan berpikir kritis, kerja sama tim, serta membangun rasa
+              percaya diri di luar lingkungan sekolah formal.
+            </p>
+
+            <p>
+              Acara ini akan diselenggarakan pada hari
+              <strong>Minggu, 03 Mei 2026</strong>, mulai pukul 09.00 hingga
+              15.00 WIB bertempat di Ballroom Hotel Santika Premiere Malang.
+              Melalui inisiatif ini, Hotel Santika berkomitmen untuk
+              berkontribusi dalam memajukan kualitas pendidikan dan pengembangan
+              karakter generasi muda di wilayah Malang dan sekitarnya.
+            </p>
+
+            <p>
+              Kegiatan "Cerdas Cermat 2026" ini juga mendapatkan dukungan penuh
+              dari berbagai brand dan institusi ternama yang bergerak di bidang
+              pendidikan serta pengembangan anak, guna memastikan materi dan
+              kualitas lomba tetap relevan dengan kurikulum pendidikan saat ini.
+            </p>
+
+            <div class="pull-quote">
+              <p>
+                “Kami percaya bahwa setiap anak memiliki potensi yang luar
+                biasa, dan yang mereka butuhkan hanyalah kesempatan yang tepat.
+                Melalui kegiatan ini, kami ingin menghadirkan ruang tersebut
+                dalam suasana yang positif, edukatif, dan tentunya berkesan bagi
+                masa depan mereka.”
+              </p>
+              <cite>— Perwakilan Manajemen Hotel Santika Malang</cite>
+            </div>
+
+            <div class="event-highlights">
+              <h3>Fasilitas & Keunggulan Acara</h3>
+              <div class="highlight-item">
+                <div class="highlight-icon">🍱</div>
+                <div class="highlight-text">
+                  <strong>Konsumsi Lengkap</strong>
+                  <span
+                    >Setiap peserta mendapatkan fasilitas konsumsi berkualitas
+                    selama acara berlangsung.</span
+                  >
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-icon">📜</div>
+                <div class="highlight-text">
+                  <strong>Sertifikat Resmi</strong>
+                  <span
+                    >Sertifikat keikutsertaan bagi seluruh peserta sebagai
+                    apresiasi semangat belajar.</span
+                  >
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-icon">🎁</div>
+                <div class="highlight-text">
+                  <strong>Hadiah Menarik</strong>
+                  <span
+                    >Kesempatan memenangkan berbagai macam hadiah istimewa dari
+                    para sponsor pendukung.</span
+                  >
+                </div>
+              </div>
+              <div class="highlight-item">
+                <div class="highlight-icon">💡</div>
+                <div class="highlight-text">
+                  <strong>Konsep Fun Learning</strong>
+                  <span
+                    >Kompetisi dikemas secara dinamis agar suasana tetap
+                    menyenangkan namun tetap penuh semangat kompetitif.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <p>
+              Bagi orang tua atau sekolah yang ingin mendaftarkan
+              putra-putrinya, pendaftaran telah dibuka dengan kuota terbatas.
+              Mari bersama-sama kita dukung semangat belajar anak bangsa melalui
+              ajang bergengsi ini.
+            </p>
+          </div>
+
+          <div class="article-footer">
+            <div class="hashtags">
+              <span class="hashtag">#CerdasCermat2026</span>
+              <span class="hashtag">#HariPendidikanNasional</span>
+              <span class="hashtag">#SantikaMalang</span>
+              <span class="hashtag">#EdukasiAnak</span>
+              <span class="hashtag">#MalangCerdas</span>
+            </div>
+            <p class="boilerplate">
+              <strong>Tentang Hotel Santika Premiere Malang</strong><br />
+              Hotel Santika Premiere Malang adalah hotel bintang empat berlokasi
+              strategis yang berkomitmen pada layanan prima dan keterlibatan
+              aktif dalam komunitas lokal, termasuk dalam mendukung kemajuan
+              kualitas pendidikan dan pengembangan karakter generasi muda.
+            </p>
+          </div>
+        </article>
+
+        <aside>
+          <div class="info-card">
+            <div class="info-card-header"><h4>Detail Registrasi</h4></div>
+            <div class="info-card-body">
+              <div class="info-row">
+                <span class="key">Nama Kegiatan</span>
+                <span class="val">Cerdas Cermat 2026</span>
+              </div>
+              <div class="info-row">
+                <span class="key">Tanggal</span>
+                <span class="val">Minggu, 3 Mei 2026</span>
+              </div>
+              <div class="info-row">
+                <span class="key">Waktu</span>
+                <span class="val">09.00 – 15.00 WIB</span>
+              </div>
+              <div class="info-row">
+                <span class="key">Tempat</span>
+                <span class="val"
+                  >Ballroom<br />Hotel Santika Premiere Malang</span
+                >
+              </div>
+              <div class="info-row">
+                <span class="key">HTM</span>
+                <span class="val">Rp 50.000 / peserta</span>
+              </div>
+              <div class="info-row">
+                <span class="key">Informasi</span>
+                <span class="val">@santikapremieremalang</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h4>Hubungi Kami</h4>
+            <p><strong>Public Relations</strong></p>
+            <p>Hotel Santika Premiere Malang</p>
+            <br />
+            <p>📞 Layanan Informasi Hotel</p>
+            <p>📸 Instagram: @santikapremieremalang</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        <span>Hotel Santika Premiere Malang</span> &nbsp;·&nbsp; © 2026 Santika
+        Indonesia Hotels &amp; Resorts &nbsp;·&nbsp; All rights reserved
+      </p>
+    </footer>
+
+    <script>
+      // ── JAVASCRIPT UNTUK FUNGSI MODAL ──
+      window.addEventListener("DOMContentLoaded", (event) => {
+        const modal = document.getElementById("bannerModal");
+        const closeBtn = document.getElementById("closeBtn");
+
+        // Munculkan modal otomatis setelah 1 detik halaman terbuka
+        setTimeout(() => {
+          modal.classList.add("active");
+        }, 1000);
+
+        // Fungsi menutup modal saat tombol X diklik
+        closeBtn.onclick = function () {
+          modal.classList.remove("active");
+        };
+
+        // Fungsi menutup modal saat area luar gambar diklik
+        window.onclick = function (event) {
+          if (event.target == modal) {
+            modal.classList.remove("active");
+          }
+        };
+      });
+    </script>
+  </body>
+</html>
